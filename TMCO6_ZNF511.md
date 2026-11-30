@@ -88,6 +88,18 @@ BioPlex, so the assignment to LSm2-8 rests on the plant experiment (section 5) a
   > almost entirely membrane-embedded; TMCO6 gives -0.4. Neither measure discriminates.
   > The reassignment rests on the fold match and on the entry's own cross-references, not on
   > these. See `src/bin/lipid_face.rs`.
+  >
+  > ✓ **Added 2026-11-30.** A third measure does work, and it is geometric rather than
+  > chemical: how far the segment actually reaches. Across the 36 annotated transmembrane
+  > segments of AQP1, GLUT1, MDR1 and ABCG2, the distance between the Calpha atoms of the
+  > first and last residue is 24.8-34.2 A, as a bilayer of about 30 A requires. The two TMCO6
+  > segments reach 16.5 and 15.9 A. The separation is complete, with an 8.3 A gap between the
+  > groups. Both TMCO6 segments are 21 residues long, like a normal transmembrane helix, but
+  > only 14 and 13 of those residues form an uninterrupted helix and the segment is bent, so
+  > its ends stay close; 21 residues of straight helix would reach about 31 A. Prolines, by
+  > contrast, discriminate no better than burial: both TMCO6 segments contain two, and so do
+  > 17 of the 36 controls, GLUT1 186-206 carrying three. See `src/bin/helix_span.rs` and
+  > `data/tmco6/helix_span.tsv`.
 - **The N-terminus (1-60)** is disordered (pLDDT 46) and basic: 26 of 60 residues are
   charged, with RRRRER and RKARR clusters. Structurally this is the counterpart of the IBB
   domain by which importin-alpha binds importin-beta.

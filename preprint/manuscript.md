@@ -17,9 +17,12 @@ its entire length (E ~1e-12 at ~19% sequence identity), placing the two annotate
 transmembrane helices among the ordinary helices of an armadillo-repeat solenoid. The entry's
 own InterPro, Gene3D and SUPFAM cross-references already describe this fold, including an
 importin-beta-binding (IBB) domain signature, so the membrane assignment — which rests only
-on sequence-based prediction — is internally inconsistent with the rest of the record. We
-also report two measures that do *not* distinguish buried solenoid helices from genuine
-transmembrane helices, having tested them against experimentally supported membrane proteins.
+on sequence-based prediction — is internally inconsistent with the rest of the record. A
+geometric measure separates the two cases completely: across 36 annotated transmembrane
+segments of four membrane proteins the end-to-end distance is 24.8-34.2 A, consistent with a
+bilayer, while the two TMCO6 segments cover 16.5 and 15.9 A. We also report three measures
+that do *not* distinguish buried solenoid helices from genuine transmembrane helices, having
+tested them against experimentally supported membrane proteins.
 
 We then ask what this solenoid binds. TMCO6 and ZNF511, a zinc-finger protein of unknown
 function, are reciprocal top co-dependencies across 1208 cancer cell lines in DepMap
@@ -108,9 +111,27 @@ threshold misfires. The TMCO6 segments give −0.4, indistinguishable from AQP1.
 
 <!--FIG figures/fig1_burial.png **Figure 1. Burial does not distinguish the annotated TMCO6 segments from genuine transmembrane helices.** Each point is one annotated transmembrane helix, placed at its mean number of Calpha atoms within 10 A in that protein's own AlphaFold model. The TMCO6 segments (red) fall inside the range of AQP1, GLUT1, MDR1 and ABCG2, whose transmembrane helices pack against one another and are therefore just as buried.-->
 
-We therefore do not rest the reassignment on either measure. The evidence is the fold
-assignment itself, together with the entry's own structural cross-references, and we report
-the two failed discriminators so that others do not repeat them.
+**A measure that does work.** Both failures share a cause: they ask whether a helix is
+hydrophobic or buried, which a helix inside a solenoid also is. The question that separates
+the two cases is geometric, because a transmembrane helix has to cross the bilayer. Measured
+as the end-to-end Calpha distance of each annotated segment, the 36 annotated transmembrane
+segments of AQP1, GLUT1, MDR1 and ABCG2 span 24.8-34.2 A (per-protein means 27.2, 31.9, 31.6
+and 30.2 A), consistent with a hydrophobic core of about 30 A. The two TMCO6 segments span
+16.5 and 15.9 A. The separation is complete: 8.3 A lie between the shortest control segment
+and the longer TMCO6 one. The reason is visible in the model. Each TMCO6 segment is 21
+residues long, the same length as a typical transmembrane helix, but only 14 and 13 of those
+residues form an uninterrupted helix and the segment is bent, so its ends remain close
+together; 21 residues of straight alpha-helix would reach about 31 A, which is what the
+controls deliver. The annotated length is therefore not informative on its own, while the
+distance actually covered is.
+
+Prolines do not discriminate. Both TMCO6 segments contain two, but so do 17 of the 36 control
+segments, and GLUT1 186-206 carries three while being an accepted transmembrane helix.
+Proline-induced kinks are common inside genuine transmembrane helices.
+
+We therefore rest the reassignment on the fold assignment itself, on the entry's own
+structural cross-references, and on the span measurement above, and we report the two failed
+discriminators so that others do not repeat them.
 
 The UniProt entry is internally inconsistent on this point. Alongside the membrane
 annotation it carries Gene3D 1.25.10.10 (ARM-like), InterPro IPR011989 (ARM-like), IPR016024
@@ -342,8 +363,11 @@ line space, and partial correlations computed after projecting them out.
 Structural search used the Foldseek web server (3Di+AA mode) against PDB100 and
 AFDB/Swiss-Prot. Burial was quantified as the number of Calpha atoms within 10 A; secondary
 structure was assigned from Calpha geometry (d(i,i+3) and d(i,i+4) criteria); hydrophobicity
-used the Kyte-Doolittle scale over a 19-residue window. Functional positions were transferred
-between proteins through the Foldseek alignment.
+used the Kyte-Doolittle scale over a 19-residue window. The span of an annotated segment was
+taken as the distance between the Calpha atoms of its first and last residue, and the longest
+uninterrupted helical run within it from the same secondary-structure assignment; transmembrane
+ranges for the control proteins are those of their UniProt entries. Functional positions were
+transferred between proteins through the Foldseek alignment.
 
 **Complex prediction.** Six jobs were run on AlphaFold Server (AlphaFold 3) with seed 1:
 the pair alone; the pair with LSm2-8; the pair with LSm2-8 and U6 snRNA (RNU6-1,

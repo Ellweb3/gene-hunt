@@ -90,6 +90,8 @@ af3/                 AlphaFold Server jobs and results
 | `pair.rs` | DepMap profile of a pair: gene panel, tumour types, co-dependency module |
 | `nullpc.rs` | **artifact control**: removes screening noise estimated from 193 non-expressed olfactory receptor genes |
 | `plddt.rs` | AlphaFold model profile: pLDDT, helicity, hydrophobicity, burial |
+| `helix_span.rs` | **membrane control that works**: the distance an annotated segment actually covers, against 36 transmembrane helices of four membrane proteins |
+| `lipid_face.rs` | **membrane control that fails**: hydrophobicity of the solvent-exposed face |
 | `map_sites.rs` | transfers functional positions from a reference protein via structural alignment |
 | `conserve.rs` | per-residue conservation across orthologs, one sequence per species |
 | `cooccur.rs` | co-occurrence of two families across 2087 proteomes |
@@ -122,6 +124,7 @@ cargo run --release -- $S/gene_effect.csv $S/gene2pubmed.gz
 ./target/release/pair      $S/gene_effect.csv data/tmco6/ach_disease.tsv data/tmco6/dm
 ./target/release/nullpc    $S/gene_effect.csv 10 TMCO6 ZNF511 LSM8 USB1 LARP7 SNUPN
 ./target/release/plddt     data/tmco6/AF-TMCO6.pdb 1-60 338-358 386-406
+./target/release/helix_span > data/tmco6/helix_span.tsv
 ./target/release/interface data/tmco6/AF-complex-TMCO6-ZNF511.pdb 130 134 171 175 213 217
 ./target/release/af3_report af3/results af3/inputs.fa
 ```
